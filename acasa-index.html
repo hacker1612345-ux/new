@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACASA — The Collective | Refined Hospitality, Sambhajinagar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14130f;
+    --ink-soft:#1c1a14;
+    --cream:#f3ecdd;
+    --cream-dim:#cfc4ac;
+    --gold:#c6a565;
+    --gold-soft:#9c855a;
+    --green:#2b3326;
+    --terracotta:#b14a33;
+    --hairline: rgba(198,165,101,0.28);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--cream);
+    font-family:'Jost',sans-serif;
+    font-weight:300;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.serif{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:500;
+    letter-spacing:0.01em;
+  }
+  .eyebrow{
+    font-family:'Jost',sans-serif;
+    font-size:0.72rem;
+    letter-spacing:0.32em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+  a{color:inherit;text-decoration:none;}
+  img{display:block;max-width:100%;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+
+  /* ---------- Arch shape, the signature motif ---------- */
+  .arch{
+    --r: 50%;
+    border-radius: var(--r) var(--r) 0 0;
+  }
+  .arch-outline{
+    position:relative;
+  }
+  .arch-outline::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    border:1px solid var(--gold);
+    border-radius:50% 50% 0 0 / 38% 38% 0 0;
+    pointer-events:none;
+  }
+
+  /* ---------- Nav ---------- */
+  header{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:50;
+    padding:22px 0;
+    background:linear-gradient(to bottom, rgba(20,19,15,0.92), rgba(20,19,15,0));
+    transition:background 0.4s ease, padding 0.4s ease;
+  }
+  header.scrolled{
+    background:rgba(20,19,15,0.96);
+    border-bottom:1px solid var(--hairline);
+    padding:14px 0;
+  }
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .brand{
+    display:flex;align-items:center;gap:10px;
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.5rem;
+    letter-spacing:0.18em;
+  }
+  .brand svg{width:26px;height:26px;flex-shrink:0;}
+  .navlinks{display:flex;gap:38px;font-size:0.82rem;letter-spacing:0.08em;text-transform:uppercase;}
+  .navlinks a{position:relative;opacity:0.85;transition:opacity 0.25s;}
+  .navlinks a:hover{opacity:1;color:var(--gold);}
+  .navcta{
+    border:1px solid var(--gold);
+    padding:10px 22px;
+    font-size:0.75rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    transition:background 0.3s, color 0.3s;
+  }
+  .navcta:hover{background:var(--gold);color:var(--ink);}
+  .menu-btn{display:none;background:none;border:none;color:var(--cream);font-size:1.6rem;cursor:pointer;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:100svh;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:140px 24px 80px;
+    background:
+      radial-gradient(120% 90% at 50% -10%, rgba(198,165,101,0.18), transparent 55%),
+      radial-gradient(140% 100% at 50% 120%, rgba(43,51,38,0.55), transparent 60%),
+      linear-gradient(180deg, #100f0c 0%, #1a1814 55%, #14130f 100%);
+    overflow:hidden;
+  }
+  .hero-arch{
+    position:absolute;
+    top:6%;
+    left:50%;
+    transform:translateX(-50%);
+    width:min(78vw,560px);
+    height:min(78vw,640px);
+    border:1px solid var(--gold);
+    border-bottom:none;
+    border-radius:50% 50% 0 0 / 34% 34% 0 0;
+    opacity:0.55;
+  }
+  .hero-arch::after{
+    content:'';
+    position:absolute;
+    inset:18px;
+    border:1px solid rgba(198,165,101,0.35);
+    border-bottom:none;
+    border-radius:50% 50% 0 0 / 34% 34% 0 0;
+  }
+  .hero-content{position:relative;z-index:2;max-width:760px;}
+  .hero-mark{
+    width:58px;height:58px;margin:0 auto 22px;
+    color:var(--gold);
+  }
+  .hero-eyebrow{margin-bottom:18px;}
+  .hero h1{
+    font-size:clamp(2.6rem, 7vw, 5rem);
+    line-height:1.05;
+    color:var(--cream);
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--gold);
+  }
+  .hero p.lede{
+    margin:26px auto 0;
+    max-width:520px;
+    color:var(--cream-dim);
+    font-size:1.05rem;
+  }
+  .hero-ctas{
+    margin-top:42px;
+    display:flex;
+    gap:18px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+  .btn{
+    padding:15px 34px;
+    font-size:0.78rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    border:1px solid var(--gold);
+    transition:all 0.3s ease;
+    display:inline-block;
+  }
+  .btn-solid{background:var(--gold);color:var(--ink);}
+  .btn-solid:hover{background:transparent;color:var(--gold);}
+  .btn-ghost{color:var(--cream);}
+  .btn-ghost:hover{background:var(--gold);color:var(--ink);}
+
+  .scroll-cue{
+    position:absolute;bottom:34px;left:50%;transform:translateX(-50%);
+    font-size:0.68rem;letter-spacing:0.3em;text-transform:uppercase;
+    color:var(--cream-dim);
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+  }
+  .scroll-cue .line{width:1px;height:34px;background:linear-gradient(var(--gold), transparent);animation:pulse 2.2s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:0.3;}50%{opacity:1;}}
+
+  /* ---------- section shells ---------- */
+  section{padding:120px 0;position:relative;}
+  .section-head{max-width:620px;margin-bottom:64px;}
+  .section-head .eyebrow{display:block;margin-bottom:16px;}
+  .section-head h2{font-size:clamp(2rem,4vw,3rem);color:var(--cream);}
+  .divider{
+    width:60px;height:1px;background:var(--gold);
+    margin:22px 0;
+  }
+
+  /* ---------- About ---------- */
+  .about{background:var(--ink);}
+  .about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:80px;
+    align-items:center;
+  }
+  .about-art{
+    position:relative;
+    aspect-ratio:3/4;
+    border-radius:50% 50% 0 0 / 30% 30% 0 0;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(198,165,101,0.35), transparent 55%),
+      linear-gradient(160deg, var(--green) 0%, #1d2118 55%, #14130f 100%);
+    border:1px solid var(--hairline);
+    overflow:hidden;
+  }
+  .about-art::before{
+    content:'';
+    position:absolute;inset:0;
+    background-image:
+      repeating-linear-gradient(115deg, rgba(255,255,255,0.035) 0 2px, transparent 2px 14px);
+  }
+  .about-art .frame-label{
+    position:absolute;bottom:26px;left:0;right:0;
+    text-align:center;
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:1.2rem;
+    color:var(--gold-soft);
+  }
+  .about-copy p{color:var(--cream-dim);margin-bottom:20px;max-width:46ch;}
+  .about-copy h2{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:6px;}
+  .stat-row{display:flex;gap:48px;margin-top:40px;}
+  .stat-row .stat{border-left:1px solid var(--hairline);padding-left:18px;}
+  .stat .num{font-family:'Cormorant Garamond',serif;font-size:2.1rem;color:var(--gold);display:block;}
+  .stat .label{font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--cream-dim);}
+
+  /* ---------- Offerings ---------- */
+  .offerings{background:var(--ink-soft);border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline);}
+  .offer-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--hairline);
+    border:1px solid var(--hairline);
+  }
+  .offer-card{
+    background:var(--ink-soft);
+    padding:56px 38px;
+    text-align:center;
+    transition:background 0.35s ease;
+  }
+  .offer-card:hover{background:#211e17;}
+  .offer-icon{
+    width:64px;height:74px;margin:0 auto 26px;
+    border:1px solid var(--gold);
+    border-bottom:none;
+    border-radius:50% 50% 0 0 / 36% 36% 0 0;
+    position:relative;
+  }
+  .offer-icon span{
+    position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;
+    padding-bottom:8px;
+    color:var(--gold);
+  }
+  .offer-card h3{font-size:1.5rem;color:var(--cream);margin-bottom:14px;}
+  .offer-card p{color:var(--cream-dim);font-size:0.92rem;max-width:32ch;margin:0 auto 22px;}
+  .offer-card .tag{font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold-soft);}
+
+  /* ---------- Gallery ---------- */
+  .gallery{background:var(--ink);}
+  .gallery-row{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+  }
+  .gal-item{
+    aspect-ratio:3/4;
+    border-radius:50% 50% 0 0 / 26% 26% 0 0;
+    border:1px solid var(--hairline);
+    position:relative;
+    overflow:hidden;
+  }
+  .gal-item::before{content:'';position:absolute;inset:0;}
+  .gal-item.g1::before{background:linear-gradient(160deg,#3a3322,#171510);}
+  .gal-item.g2::before{background:linear-gradient(160deg,var(--green),#15170f);}
+  .gal-item.g3::before{background:linear-gradient(160deg,#5a2f22,#171510);}
+  .gal-item.g4::before{background:linear-gradient(160deg,#2c2a22,#14130f);}
+  .gal-item .gal-label{
+    position:absolute;bottom:18px;left:0;right:0;text-align:center;
+    font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--cream-dim);
+  }
+
+  /* ---------- Quote / culture strip ---------- */
+  .culture{
+    background:linear-gradient(180deg,var(--green),#1c2117);
+    text-align:center;
+    padding:100px 24px;
+  }
+  .culture blockquote{
+    max-width:760px;margin:0 auto;
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:clamp(1.6rem,3.4vw,2.4rem);
+    color:var(--cream);
+    line-height:1.4;
+  }
+  .culture cite{display:block;margin-top:26px;font-style:normal;font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);}
+
+  /* ---------- Location / contact ---------- */
+  .contact{background:var(--ink);}
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:80px;
+  }
+  .info-block{margin-bottom:34px;}
+  .info-block .eyebrow{display:block;margin-bottom:10px;}
+  .info-block p, .info-block a{color:var(--cream-dim);font-size:1rem;}
+  .info-block a:hover{color:var(--gold);}
+  .map-frame{
+    border:1px solid var(--hairline);
+    border-radius:8px;
+    aspect-ratio:4/3;
+    background:
+      radial-gradient(circle at 60% 40%, rgba(198,165,101,0.18), transparent 60%),
+      linear-gradient(150deg,#1d1b15,#14130f);
+    position:relative;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .map-frame .pin{
+    width:44px;height:44px;color:var(--gold);
+  }
+  .map-frame .map-note{
+    position:absolute;bottom:18px;left:18px;right:18px;
+    font-size:0.78rem;color:var(--cream-dim);
+    text-align:center;
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--ink-soft);
+    border-top:1px solid var(--hairline);
+    padding:60px 0 32px;
+  }
+  .foot-grid{
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:40px;
+    padding-bottom:40px;border-bottom:1px solid var(--hairline);
+  }
+  .foot-brand{font-family:'Cormorant Garamond',serif;font-size:1.6rem;letter-spacing:0.16em;}
+  .foot-brand .sub{display:block;font-family:'Jost',sans-serif;font-size:0.68rem;letter-spacing:0.22em;color:var(--gold-soft);margin-top:6px;}
+  .foot-links{display:flex;gap:64px;flex-wrap:wrap;}
+  .foot-links h4{font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;font-weight:400;font-family:'Jost',sans-serif;}
+  .foot-links ul{list-style:none;}
+  .foot-links li{margin-bottom:10px;font-size:0.88rem;color:var(--cream-dim);}
+  .foot-links a:hover{color:var(--gold);}
+  .foot-bottom{
+    padding-top:26px;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    font-size:0.75rem;color:var(--cream-dim);
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:880px){
+    .navlinks{display:none;}
+    .menu-btn{display:block;}
+    .about-grid,.contact-grid{grid-template-columns:1fr;gap:48px;}
+    .offer-grid{grid-template-columns:1fr;}
+    .gallery-row{grid-template-columns:repeat(2,1fr);}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .scroll-cue .line{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="wrap">
+    <nav>
+      <a href="#top" class="brand">
+        <svg viewBox="0 0 40 44" fill="none"><path d="M2 42V20C2 9 10 2 20 2C30 2 38 9 38 20V42" stroke="currentColor" stroke-width="1.2"/></svg>
+        ACASA
+      </a>
+      <div class="navlinks">
+        <a href="#about">The Collective</a>
+        <a href="#offerings">Stay &amp; Celebrate</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Visit</a>
+      </div>
+      <a href="#contact" class="navcta">Enquire</a>
+      <button class="menu-btn" aria-label="Menu">&#9776;</button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-arch" aria-hidden="true"></div>
+  <div class="hero-content">
+    <svg class="hero-mark" viewBox="0 0 40 44" fill="none"><path d="M2 42V20C2 9 10 2 20 2C30 2 38 9 38 20V42" stroke="currentColor" stroke-width="1"/></svg>
+    <p class="eyebrow hero-eyebrow">Acasa &middot; The Collective</p>
+    <h1>Welcome to<br><em>Refined</em> Hospitality</h1>
+    <p class="lede">Rooted in culture, built on luxury — a home for stays and celebrations on Beed Bypass Road, Chh. Sambhajinagar.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn btn-solid">Book a Stay</a>
+      <a href="#offerings" class="btn btn-ghost">Plan a Celebration</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><span class="line"></span></div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-art">
+      <span class="frame-label">est. in Sambhajinagar</span>
+    </div>
+    <div class="about-copy">
+      <p class="eyebrow">Our Story</p>
+      <h2>Rooted in culture,<br>built for luxury</h2>
+      <div class="divider"></div>
+      <p>Acasa &mdash; The Collective is a destination for considered hospitality, where Maharashtrian warmth meets contemporary design. Every detail, from the marble counters to the quiet courtyard light, is shaped around one idea: make every guest feel at home, without compromising on elegance.</p>
+      <p>Whether you're here for a night, a wedding weekend, or an evening under the stars, our team is dedicated to personalized service that feels effortless.</p>
+      <div class="stat-row">
+        <div class="stat"><span class="num">Rooms</span><span class="label">Stay in Comfort</span></div>
+        <div class="stat"><span class="num">Banquets</span><span class="label">Host in Style</span></div>
+        <div class="stat"><span class="num">Lawns</span><span class="label">Celebrate Outdoors</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="offerings" id="offerings">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">What Awaits</span>
+      <h2>Stay, host, and celebrate</h2>
+    </div>
+  </div>
+  <div class="wrap" style="padding:0;">
+    <div class="offer-grid">
+      <div class="offer-card">
+        <div class="offer-icon"><span>&#9670;</span></div>
+        <h3>Rooms</h3>
+        <p>Thoughtfully designed rooms with warm, elegant interiors for a restful, comfortable stay.</p>
+        <span class="tag">Luxury Stays</span>
+      </div>
+      <div class="offer-card">
+        <div class="offer-icon"><span>&#9670;</span></div>
+        <h3>Banquets</h3>
+        <p>Refined indoor venues for weddings, receptions, and gatherings, fitted out with full event support.</p>
+        <span class="tag">Celebrations</span>
+      </div>
+      <div class="offer-card">
+        <div class="offer-icon"><span>&#9670;</span></div>
+        <h3>Lawns</h3>
+        <p>Open-air lawns for grand celebrations under the sky, styled to suit every occasion.</p>
+        <span class="tag">Outdoor Events</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">A Glimpse Inside</span>
+      <h2>The Acasa experience</h2>
+    </div>
+    <div class="gallery-row">
+      <div class="gal-item g1"><span class="gal-label">Reception</span></div>
+      <div class="gal-item g2"><span class="gal-label">Rooms</span></div>
+      <div class="gal-item g3"><span class="gal-label">Banquet Hall</span></div>
+      <div class="gal-item g4"><span class="gal-label">Lawns</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="culture">
+  <div class="wrap">
+    <blockquote>
+      &ldquo;Experience comfort, elegance, and personalized service &mdash; that's the promise of Acasa.&rdquo;
+      <cite>The Acasa Promise</cite>
+    </blockquote>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <span class="eyebrow">Visit Us</span>
+      <h2 style="font-size:clamp(2rem,4vw,2.6rem);margin:14px 0 30px;">Plan your visit</h2>
+
+      <div class="info-block">
+        <span class="eyebrow">Address</span>
+        <p>Plot No. 10, Gut No. 71,<br>Beed Bypass Road,<br>Chh. Sambhajinagar (Aurangabad),<br>Maharashtra 431001</p>
+      </div>
+      <div class="info-block">
+        <span class="eyebrow">Reservations &amp; Enquiries</span>
+        <p><a href="tel:+918446995333">+91 84469 95333</a><br><a href="tel:+918605162448">+91 86051 62448</a></p>
+      </div>
+      <a href="tel:+918446995333" class="btn btn-solid">Call to Book</a>
+    </div>
+
+    <div class="map-frame">
+      <svg class="pin" viewBox="0 0 24 24" fill="none"><path d="M12 22s7-7.58 7-13a7 7 0 1 0-14 0c0 5.42 7 13 7 13z" stroke="currentColor" stroke-width="1.1"/><circle cx="12" cy="9" r="2.4" stroke="currentColor" stroke-width="1.1"/></svg>
+      <p class="map-note">Beed Bypass Road, Chh. Sambhajinagar — Maharashtra 431001</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">ACASA<span class="sub">THE COLLECTIVE</span></div>
+      </div>
+      <div class="foot-links">
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#about">The Collective</a></li>
+            <li><a href="#offerings">Stay &amp; Celebrate</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+918446995333">+91 84469 95333</a></li>
+            <li><a href="tel:+918605162448">+91 86051 62448</a></li>
+            <li>Beed Bypass Road, Sambhajinagar</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 Acasa &mdash; The Collective. All rights reserved.</span>
+      <span>Rooted in Culture &amp; Luxury</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+</script>
+</body>
+</html>
